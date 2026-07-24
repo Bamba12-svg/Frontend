@@ -1,0 +1,29 @@
+<section class="auth-page">
+  <header class="auth-page__header">
+    <h1>Connexion</h1>
+    <p>Connectez-vous pour accéder à vos tâches.</p>
+  </header>
+
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+    <label class="field">
+      <span>Email</span>
+      <input type="email" formControlName="email" placeholder="vous@email.com" />
+    </label>
+
+    <label class="field">
+      <span>Mot de passe</span>
+      <input type="password" formControlName="password" placeholder="Votre mot de passe" />
+    </label>
+
+    <p class="error-message" *ngIf="error()">{{ error() }}</p>
+
+    <button type="submit" [disabled]="form.invalid || loading()">
+      {{ loading() ? 'Connexion...' : 'Se connecter' }}
+    </button>
+  </form>
+
+  <p class="auth-page__footer">
+    Pas encore de compte ?
+    <a routerLink="/register">Créer un compte</a>
+  </p>
+</section>

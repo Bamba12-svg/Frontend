@@ -1,0 +1,47 @@
+<section class="tasks-page">
+  <header class="page-head">
+    <div>
+      <h1>Mes tâches</h1>
+      <p *ngIf="authService.currentUser() as user">Bonjour {{ user.name }} 👋</p>
+    </div>
+    <button type="button" class="btn-ghost" (click)="logout()">Déconnexion</button>
+  </header>
+
+  <div class="card">
+    <div class="card__head">
+      <h2>Ajouter une tâche</h2>
+      <p>Créez rapidement une nouvelle action à suivre.</p>
+    </div>
+
+    <form class="task-form" [formGroup]="form" (ngSubmit)="createTask()">
+      <input type="text" formControlName="title" placeholder="Titre de la tâche" />
+      <textarea formControlName="description" placeholder="Description" rows="3"></textarea>
+      <button type="submit" class="btn-primary" [disabled]="form.invalid">Ajouter la tâche</button>
+    </form>
+  </div>
+
+  <div class="list-head">
+    <h2>Liste des tâches</h2>
+    <p>Suivez l'état de chaque tâche et mettez-la à jour en un clic.</p>
+  </div>
+
+  <p *ngIf="loading()" class="muted">Chargement...</p>
+
+  <div class="empty" *ngIf="!loading() && tasks().length === 0">
+    <p class="empty__title">Aucune tâche pour le moment</p>
+    <p class="empty__sub">Ajoutez votre première tâche pour commencer la démonstration.</p>
+  </div>
+
+  <ul class="task-list" *ngIf="tasks().length > 0">
+    <li *ngFor="let task of tasks()" [class.done]="task.is_done">
+      <label class="task-item">
+        <input type="checkbox" [checked]="task.is_done" (change)="toggleTask(task)" />
+        <span class="task-item__text">
+          <strong>{{ task.title }}</strong>
+          <span *ngIf="task.description" class="task-item__desc">{{ task.description }}</span>
+        </span>
+      </label>
+      <button type="button" class="btn-danger" (click)="deleteTask(task.id)">Supprimer</button>
+    </li>
+  </ul>
+</section>

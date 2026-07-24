@@ -1,0 +1,43 @@
+<section class="auth-page">
+  <header class="auth-page__header">
+    <h1>Inscription</h1>
+    <p>Créez votre compte pour démarrer l'application.</p>
+  </header>
+
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+    <label class="field">
+      <span>Nom</span>
+      <input type="text" formControlName="name" placeholder="Votre nom" />
+    </label>
+
+    <label class="field">
+      <span>Email</span>
+      <input type="email" formControlName="email" placeholder="vous@email.com" />
+    </label>
+
+    <label class="field">
+      <span>Mot de passe</span>
+      <input type="password" formControlName="password" placeholder="Minimum 8 caractères" />
+    </label>
+
+    <label class="field">
+      <span>Confirmation</span>
+      <input
+        type="password"
+        formControlName="password_confirmation"
+        placeholder="Confirmez le mot de passe"
+      />
+    </label>
+
+    <p class="error-message" *ngIf="error()">{{ error() }}</p>
+
+    <button type="submit" [disabled]="form.invalid || loading()">
+      {{ loading() ? 'Création...' : 'Créer le compte' }}
+    </button>
+  </form>
+
+  <p class="auth-page__footer">
+    Déjà un compte ?
+    <a routerLink="/login">Se connecter</a>
+  </p>
+</section>
